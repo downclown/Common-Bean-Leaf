@@ -1,0 +1,9 @@
+.git
+__pycache__
+.pytest_cache
+data/raw
+logs
+notebooks
+tests
+prediction_test_file/*
+!prediction_test_file/.gitkeep

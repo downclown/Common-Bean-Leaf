@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------
+# Central configuration. Override any value from the CLI, e.g.
+#   python main.py train --set train.epochs=5 --set data.batch_size=16
+# Relative paths are resolved against the project root.
+# The raw data dir can also be set with the BEAN_DATA_DIR env var.
+# ---------------------------------------------------------------
+seed: 42
+
+data:
+  raw_dir: data/raw/Bean Leaf Disease Original Image
+  processed_dir: data/processed
+  image_size: [224, 224]
+  batch_size: 32
+  extensions: [".jpg", ".jpeg", ".png", ".bmp"]
+  validate_images: true          # drop unreadable/corrupt files before splitting
+  split:                         # file-level, stratified, fixed once and saved to splits.csv
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+augmentation:                    # applied to the training set only, fresh every epoch
+  flip: horizontal
+  rotation: 0.15
+  zoom: 0.15
+  translation: 0.10
+  contrast: 0.10
+
+model:
+  use_cbam: true                 # false -> plain CNN baseline (for the ablation study)
+  filters: [32, 64, 128, 256]
+  cbam_blocks: [false, false, true, true]   # which conv blocks get a CBAM module
+  cbam_ratio: 8
+  dense_units: [256, 128]
+  dropout: [0.50, 0.30]
+
+train:
+  epochs: 50
+  learning_rate: 0.001
+  early_stopping_patience: 8
+  reduce_lr_patience: 4
+  reduce_lr_factor: 0.2
+  min_lr: 0.000001
+
+gradcam:
+  num_images: 9
+  alpha: 0.4
+
+paths:
+  artifacts_dir: artifacts
+  prediction_dir: prediction_test_file
+  logs_dir: logs

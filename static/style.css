@@ -1,0 +1,22 @@
+:root { --bg:#f6f8f5; --fg:#1d2a1d; --card:#fff; --accent:#2e7d32; --muted:#6b7a6b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#141a14; --fg:#e6efe6; --card:#1e271e; --accent:#66bb6a; --muted:#9bb09b; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+main { max-width: 720px; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin-bottom: .1rem; }
+.sub { color: var(--muted); margin-top: 0; }
+form { display:flex; gap:.75rem; flex-wrap:wrap; margin: 1.5rem 0; }
+button { background:var(--accent); color:#fff; border:0; padding:.55rem 1.2rem; border-radius:6px; cursor:pointer; font-size:1rem; }
+.error { color:#c62828; }
+.result { background:var(--card); padding:1.2rem; border-radius:10px; }
+.conf { color:var(--accent); font-size:.8em; margin-left:.4rem; }
+.images { display:flex; gap:1rem; flex-wrap:wrap; }
+figure { margin:0; flex:1 1 220px; text-align:center; }
+img { max-width:100%; border-radius:8px; }
+figcaption { color:var(--muted); font-size:.9rem; }
+table { width:100%; margin-top:1rem; border-collapse:collapse; }
+td { padding:.25rem .4rem; }
+.bar { width:50%; background:rgba(128,128,128,.2); border-radius:4px; }
+.bar span { display:block; height:10px; background:var(--accent); border-radius:4px; }

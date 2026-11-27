@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bean Leaf Disease Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Bean Leaf Disease Classifier</h1>
+    <p class="sub">CNN + CBAM attention with Grad-CAM explanation</p>
+
+    <form method="post" action="{{ url_for('predict_page') }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".jpg,.jpeg,.png,.bmp" required>
+      <button type="submit">Classify</button>
+    </form>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    {% if result %}
+    <section class="result">
+      <h2>{{ result.label }} <span class="conf">{{ '%.1f' % (result.confidence * 100) }}%</span></h2>
+      <div class="images">
+        <figure><img src="data:image/png;base64,{{ result.image }}" alt="Uploaded leaf"><figcaption>Input</figcaption></figure>
+        <figure><img src="data:image/png;base64,{{ result.overlay }}" alt="Grad-CAM overlay"><figcaption>Grad-CAM</figcaption></figure>
+      </div>
+      <table>
+        {% for name, p in result.probabilities %}
+        <tr><td>{{ name }}</td>
+            <td class="bar"><span style="width: {{ '%.1f' % (p * 100) }}%"></span></td>
+            <td>{{ '%.1f' % (p * 100) }}%</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

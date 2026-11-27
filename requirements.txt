@@ -1,0 +1,10 @@
+tensorflow>=2.16,<3        # Keras 3 required
+numpy
+pandas
+scikit-learn
+matplotlib
+opencv-python-headless
+Pillow
+PyYAML
+Flask>=3.0
+gunicorn
